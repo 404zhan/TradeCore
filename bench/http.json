@@ -1,0 +1,33 @@
+{
+  "clients": 16,
+  "symbols": [
+    "NOVA",
+    "ORBT",
+    "LUMA",
+    "VOLT"
+  ],
+  "warmup": {
+    "success": 2000,
+    "errors": 0,
+    "trades": 1000,
+    "seconds": 0.8123,
+    "ordersPerSecond": 2462.25,
+    "p50ms": 5.344,
+    "p95ms": 10.851,
+    "p99ms": 39.688,
+    "p100ms": 58.581
+  },
+  "measured": {
+    "success": 40000,
+    "errors": 0,
+    "trades": 20000,
+    "seconds": 10.5304,
+    "ordersPerSecond": 3798.53,
+    "p50ms": 4.036,
+    "p95ms": 6.283,
+    "p99ms": 8.763,
+    "p100ms": 49.278
+  },
+  "activeAfter": 0,
+  "volumeAfter": 21000
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TradeCore | Exchange</title>
+    <link rel="stylesheet" href="/terminal.css" />
+    <script defer src="/terminal.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div id="brand">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="#adf887">
+            <path d="M1 4H31L27 11H16L7 28H0L9 11H1Z" />
+            <path d="M21 14H28L21 28H14Z" /></svg
+          >TradeCore
+        </div>
+        <span class="tag">PAPER TRADING</span
+        ><a href="/swagger-ui.html" target="_blank">API docs ↗</a
+        ><small id="live">Connecting</small>
+      </nav>
+    </header>
+    <main>
+      <div id="markets" aria-label="Select instrument"></div>
+      <section id="workspace">
+        <article class="chart">
+          <div class="row">
+            <h1 id="ticker">NOVA</h1>
+            <span id="name"></span><small>USD</small>
+          </div>
+          <div class="row price">
+            <strong id="last">—</strong><b id="change"></b>
+          </div>
+          <div id="graph"></div>
+          <div class="row stats">
+            <div>Best bid<b id="bid" class="green"></b></div>
+            <div>Best ask<b id="ask" class="red"></b></div>
+            <div>Shares traded<b id="volume"></b></div>
+            <div>Open orders<b id="count"></b></div>
+          </div>
+        </article>
+        <article class="depth">
+          <div class="row">
+            <h2>Order book</h2>
+            <small id="seq"></small>
+          </div>
+          <div class="line head">
+            <span>Price ($)</span><span>Shares</span><span>Total</span>
+          </div>
+          <div id="asks"></div>
+          <div id="spread"></div>
+          <div id="bids"></div>
+        </article>
+        <article class="ticket">
+          <h2>Place order</h2>
+          <form id="ticket">
+            <div class="switch">
+              <button type="button" id="buy" class="active">Buy</button
+              ><button type="button" id="sell">Sell</button>
+            </div>
+            <label
+              >Order type<select id="type">
+                <option value="LIMIT">Limit</option>
+                <option value="MARKET">Market</option>
+              </select></label
+            >
+            <label
+              >Shares<input
+                id="qty"
+                type="number"
+                min="1"
+                max="1000000"
+                step="1"
+                value="10"
+                required
+            /></label>
+            <label id="priceLabel"
+              >Limit price ($)<input
+                id="price"
+                type="number"
+                min=".01"
+                max="1000000"
+                step=".01"
+                placeholder="0.00"
+                required
+            /></label>
+            <div class="row estimate">Order value <b id="estimate"></b></div>
+            <button id="place">Buy NOVA</button>
+          </form>
+        </article>
+        <article id="activity">
+          <div class="row">
+            <h2>My orders</h2>
+            <button id="open" class="on">Open</button
+            ><button id="history">History</button>
+          </div>
+          <div id="orders"></div>
+        </article>
+        <article class="prints">
+          <h2>Time &amp; sales</h2>
+          <div class="line head">
+            <span>Price ($)</span><span>Shares</span><span>Seq.</span>
+          </div>
+          <div id="tape"></div>
+        </article>
+        <article id="position">
+          <h2>My position</h2>
+          <div class="row">Net shares<b id="shares">0</b></div>
+          <div class="row">Cash change<b id="cash">$0.00</b></div>
+          <p>
+            Simulated trades only. Short positions and negative cash are
+            allowed.
+          </p>
+        </article>
+      </section>
+      <footer>
+        TradeCore &nbsp; / &nbsp; Exchange simulator
+        <span>Fictional instruments · No real funds</span>
+      </footer>
+    </main>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.tradecore.MatchingBench.submit",
+        "mode" : "thrpt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Xms512m",
+            "-Xmx512m"
+        ],
+        "jdkVersion" : "21.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 1.0200389658675311E7,
+            "scoreError" : 379325.2883041195,
+            "scoreConfidence" : [
+                9821064.37037119,
+                1.0579714946979431E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 9792897.124497542,
+                "50.0" : 1.0194760859495625E7,
+                "90.0" : 1.0561776588392045E7,
+                "95.0" : 1.0569468002642967E7,
+                "99.0" : 1.0569468002642967E7,
+                "99.9" : 1.0569468002642967E7,
+                "99.99" : 1.0569468002642967E7,
+                "99.999" : 1.0569468002642967E7,
+                "99.9999" : 1.0569468002642967E7,
+                "100.0" : 1.0569468002642967E7
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1.0492553860133754E7,
+                    1.0569468002642967E7,
+                    1.0164795287623966E7,
+                    1.0224726431367282E7,
+                    1.0086956629365101E7
+                ],
+                [
+                    9844216.899803339,
+                    9792897.124497542,
+                    1.0357883307590049E7,
+                    1.0306319912309043E7,
+                    1.0164079131420063E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]

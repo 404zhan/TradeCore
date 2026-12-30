@@ -1,0 +1,7 @@
+{
+  "commands": 42023,
+  "active": 2,
+  "volume": 21035,
+  "publicSnapshotSHA256": "71fe1dc32f361776d62f93f0dba2ccb794ac2be5494f069042fe1a4e2e87e9ee",
+  "afterRestartEqual": true
+}
