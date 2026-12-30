@@ -119,4 +119,63 @@ class ExchangeTest {
     assertThat(exchange.submit("PEAK", "maker", key, order).sequence())
         .isEqualTo(before.sequence() + 1);
   }
+
+  @Test
+  void realWebSocketAndHttpHistory() throws Exception {
+    var snapshots = new LinkedBlockingQueue<String>();
+    var ws =
+        http.newWebSocketBuilder()
+            .buildAsync(
+                URI.create("ws://127.0.0.1:" + port + "/feed"),
+                new WebSocket.Listener() {
+                  final StringBuilder text = new StringBuilder();
+
+                  public CompletionStage<?> onText(
+                      WebSocket socket, CharSequence data, boolean last) {
+                    text.append(data);
+                    if (last) {
+                      snapshots.add(text.toString());
+                      text.setLength(0);
+                    }
+                    socket.request(1);
+                    return null;
+                  }
+                })
+            .join();
+    try {
+      assertThat(json.readTree(snapshots.poll(5, TimeUnit.SECONDS)).size()).isEqualTo(6);
+      var maker = UUID.randomUUID();
+      var seller = UUID.randomUUID();
+      String host = "http://127.0.0.1:" + port + "/api/";
+      var trade = exchange.submit("AXIS", maker.toString(), UUID.randomUUID(), order);
+      var response =
+          submit("AXIS", seller, json.writeValueAsString(new Command(MARKET, SELL, 0, 3, 0)));
+      assertThat(response.statusCode()).isEqualTo(200);
+      long seq = trade.sequence() + 1;
+      long seen = 0;
+      long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+      while (seen < seq && System.nanoTime() < until) {
+        var frame = snapshots.poll(1, TimeUnit.SECONDS);
+        if (frame != null)
+          for (var quote : json.readTree(frame))
+            if (quote.get("symbol").asText().equals("AXIS")) seen = quote.get("sequence").asLong();
+      }
+      assertThat(seen).isEqualTo(seq);
+      for (String path : List.of("markets", "AXIS/book", "AXIS/trades", "AXIS/account")) {
+        var req =
+            HttpRequest.newBuilder(URI.create(host + path))
+                .header("Trader-Key", trader.toString())
+                .GET()
+                .build();
+        var result = http.send(req, HttpResponse.BodyHandlers.ofString());
+        assertThat(result.statusCode()).isEqualTo(200);
+        if (path.endsWith("trades"))
+          assertThat(json.readTree(result.body()).get(0).get("sequence").asLong()).isEqualTo(seq);
+        if (path.endsWith("account"))
+          assertThat(json.readTree(result.body()).at("/position/shares").asLong()).isEqualTo(-3);
+      }
+    } finally {
+      ws.sendClose(WebSocket.NORMAL_CLOSURE, "done").join();
+    }
+  }
 }

@@ -1,12 +1,12 @@
 GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
 tradecore,dev.tradecore,Book.Depth,0,12,0,0,0,1,0,1,0,1
 tradecore,dev.tradecore,TradeCore,5,3,0,0,2,1,1,1,1,1
-tradecore,dev.tradecore,Book,89,528,7,43,8,75,7,35,3,14
+tradecore,dev.tradecore,Book,87,530,6,44,8,75,6,36,3,14
 tradecore,dev.tradecore,Book.Side,0,15,0,0,0,3,0,1,0,1
 tradecore,dev.tradecore,Book.Type,0,21,0,0,0,4,0,1,0,1
-tradecore,dev.tradecore,Feed,82,30,5,1,22,8,8,3,5,3
+tradecore,dev.tradecore,Feed,15,97,2,4,7,23,3,8,1,7
 tradecore,dev.tradecore,Exchange.Account,0,12,0,0,0,1,0,1,0,1
-tradecore,dev.tradecore,Feed.Client,8,0,0,0,2,0,1,0,1,0
+tradecore,dev.tradecore,Feed.Client,0,8,0,0,0,2,0,1,0,1
 tradecore,dev.tradecore,Book.Receipt,0,15,0,0,0,1,0,1,0,1
 tradecore,dev.tradecore,Exchange.Lane,49,326,3,11,8,64,3,13,0,9
 tradecore,dev.tradecore,Book.Level,0,8,0,0,0,2,0,1,0,1
@@ -19,4 +19,4 @@ tradecore,dev.tradecore,Book.Open,0,15,0,0,0,1,0,1,0,1
 tradecore,dev.tradecore,Book.Command,6,66,8,20,0,8,8,7,0,1
 tradecore,dev.tradecore,Book.Fill,0,21,0,0,0,1,0,1,0,1
 tradecore,dev.tradecore,Publisher,77,0,4,0,18,0,4,0,2,0
-tradecore,dev.tradecore,Api,86,31,4,0,17,10,8,4,6,4
+tradecore,dev.tradecore,Api,14,103,2,2,3,24,3,9,1,9
